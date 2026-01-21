@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: postgres
+  host: localhost
+
+development:
+  <<: *default
+  database: worktrack_api_development
+
+test:
+  <<: *default
+  database: worktrack_api_test
+
+production:
+  <<: *default
+  database: worktrack_api_production
